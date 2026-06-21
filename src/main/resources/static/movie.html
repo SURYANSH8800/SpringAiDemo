@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="index.html">Chat</a>
+    <a href="recipe.html">Recipe Generator</a>
+    <a href="movie.html" class="active">Movie Recommender</a>
+</nav>
+
+<div class="recipe-container">
+    <h1>🎬 Movie Recommender</h1>
+
+    <form class="recipe-form" id="movie-form">
+        <div class="form-group">
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" placeholder="e.g. thriller, comedy, sci-fi..." required>
+        </div>
+
+        <div class="form-group">
+            <label>Movies / Shows You Liked</label>
+            <div id="likes-container">
+                <input type="text" class="like-input" placeholder="e.g. Inception">
+            </div>
+            <button type="button" id="add-like-btn" class="add-btn">+ Add another</button>
+        </div>
+
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    <div id="recipe-result"></div>
+</div>
+
+<script src="js/movie.js"></script>
+</body>
+</html>

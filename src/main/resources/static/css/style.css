@@ -1,0 +1,502 @@
+/* ===== Google Font ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===== CSS Variables / Design Tokens ===== */
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-surface: #1a1a2e;
+    --bg-surface-hover: #22223a;
+    --text-primary: #e8e8f0;
+    --text-secondary: #9a9ab0;
+    --text-muted: #5a5a72;
+    --accent: #7c5cfc;
+    --accent-light: #a78bfa;
+    --accent-glow: rgba(124, 92, 252, 0.25);
+    --gradient-accent: linear-gradient(135deg, #7c5cfc, #38bdf8);
+    --gradient-bg: linear-gradient(160deg, #0a0a0f 0%, #12121a 50%, #0f172a 100%);
+    --border-color: rgba(255, 255, 255, 0.06);
+    --border-active: rgba(124, 92, 252, 0.4);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(124, 92, 252, 0.15);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--gradient-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* ===== Navigation ===== */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 24px;
+    background: rgba(10, 10, 15, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 10px 24px;
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+nav a:hover {
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border-color: var(--border-color);
+}
+
+nav a.active,
+nav a[href="index.html"]:first-child {
+    color: #fff;
+    background: var(--gradient-accent);
+    border-color: transparent;
+    box-shadow: var(--shadow-glow);
+}
+
+/* ===== Chat Container ===== */
+#chat-container {
+    flex: 1;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 20px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+/* Empty state */
+#chat-container:empty::before {
+    content: '✨ Ask me anything...';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: -0.02em;
+}
+
+/* ===== Chat Messages ===== */
+.message {
+    max-width: 85%;
+    padding: 14px 20px;
+    border-radius: var(--radius-lg);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    animation: fadeSlideIn 0.4s ease forwards;
+    opacity: 0;
+    word-wrap: break-word;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: var(--gradient-accent);
+    color: #fff;
+    border-bottom-right-radius: 6px;
+    box-shadow: var(--shadow-glow);
+}
+
+.message.ai {
+    align-self: flex-start;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-bottom-left-radius: 6px;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Typing Indicator ===== */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    border-bottom-left-radius: 6px;
+    align-self: flex-start;
+    max-width: 80px;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== Chat Form ===== */
+#chat-form {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    max-width: 820px;
+    margin: 0 auto;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-color);
+}
+
+#chat-form input[type="text"],
+#prompt-input {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    outline: none;
+    transition: all var(--transition-normal);
+}
+
+#chat-form input[type="text"]:focus,
+#prompt-input:focus {
+    border-color: var(--border-active);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    background: var(--bg-surface-hover);
+}
+
+#chat-form input[type="text"]::placeholder {
+    color: var(--text-muted);
+}
+
+#chat-form button,
+button[type="submit"] {
+    padding: 14px 28px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    background: var(--gradient-accent);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    white-space: nowrap;
+    box-shadow: var(--shadow-glow);
+}
+
+#chat-form button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 28px rgba(124, 92, 252, 0.3);
+}
+
+#chat-form button:active {
+    transform: translateY(0);
+}
+
+#chat-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== Recipe Page Styles ===== */
+.recipe-container {
+    max-width: 640px;
+    width: 100%;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.recipe-container h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.recipe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: all var(--transition-normal);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--border-active);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.recipe-form button {
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    background: var(--gradient-accent);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    margin-top: 8px;
+    box-shadow: var(--shadow-glow);
+}
+
+.recipe-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(124, 92, 252, 0.3);
+}
+
+.recipe-form button:active {
+    transform: translateY(0);
+}
+
+.recipe-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Recipe Result */
+#recipe-result {
+    margin-top: 32px;
+    padding: 28px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    animation: fadeSlideIn 0.4s ease forwards;
+    box-shadow: var(--shadow-md);
+    display: none;
+}
+
+#recipe-result.visible {
+    display: block;
+}
+
+/* ===== Loading Spinner ===== */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    nav {
+        padding: 12px 16px;
+    }
+
+    nav a {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+
+    #chat-container {
+        padding: 20px 16px 110px;
+    }
+
+    #chat-form {
+        padding: 16px;
+        gap: 8px;
+    }
+
+    #chat-form input[type="text"] {
+        padding: 12px 16px;
+    }
+
+    #chat-form button {
+        padding: 12px 20px;
+    }
+
+    .message {
+        max-width: 92%;
+    }
+
+    .recipe-container {
+        margin: 40px auto;
+    }
+
+    .recipe-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .recipe-form {
+        padding: 24px 20px;
+    }
+}
+
+/* ===== Movie Page - Add Button & Likes ===== */
+#likes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-btn {
+    align-self: flex-start;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-family: inherit;
+    color: var(--accent-light);
+    background: transparent;
+    border: 1px dashed var(--border-active);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    margin-top: 4px;
+}
+
+.add-btn:hover {
+    background: var(--accent-glow);
+    color: #fff;
+    border-style: solid;
+}

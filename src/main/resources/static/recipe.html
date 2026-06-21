@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation to switch between pages -->
+<nav>
+    <a href="index.html">Chat</a>
+    <a href="recipe.html" class="active">Recipe Generator</a>
+    <a href="movie.html">Movie Recommender</a>
+</nav>
+
+<div class="recipe-container">
+    <h1>🍳 Recipe Generator</h1>
+
+    <form class="recipe-form" id="recipe-form">
+        <div class="form-group">
+            <label for="ingredients">Ingredients</label>
+            <input type="text" id="ingredients" placeholder="e.g. chicken, rice, garlic..." required>
+        </div>
+
+        <div class="form-group">
+            <label for="cuisine">Cuisine</label>
+            <input type="text" id="cuisine" placeholder="e.g. Indian, Italian, any...">
+        </div>
+
+        <div class="form-group">
+            <label for="dietary">Dietary Restrictions</label>
+            <input type="text" id="dietary" placeholder="e.g. vegan, gluten-free, none...">
+        </div>
+
+        <button type="submit">Generate Recipe</button>
+    </form>
+
+    <div id="recipe-result"></div>
+</div>
+
+<script src="js/recipe.js"></script>
+</body>
+</html>
